@@ -7,5 +7,10 @@
     "declarationMap": false,
     "rootDir": "."
   },
-  "include": ["packages/*/test/**/*.ts", "apps/server/test/**/*.ts", "vitest.config.ts"]
+  "include": [
+    "packages/*/test/**/*.ts",
+    "apps/server/test/**/*.ts",
+    "examples/*/test/**/*.ts",
+    "vitest.config.ts"
+  ]
 }

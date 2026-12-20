@@ -78,7 +78,12 @@ export interface RecordingFilters {
 export const MAX_PAGE_SIZE = 200;
 const HOUR_MS = 3_600_000;
 
-const replayCount = sql<number>`(select count(*) from ${replays} where ${replays.recordingId} = ${recordings.id})`;
+/**
+ * Replays per recording. Written with explicit table names: Drizzle renders
+ * columns of the outer table unqualified inside `sql`, and an unqualified
+ * "id" would resolve to replays.id within the subquery.
+ */
+const replayCount = sql<number>`(select count(*) from "replays" as "r" where "r"."recording_id" = "recordings"."id")`;
 
 function parseJson<T>(text: string | null, fallback: T): T {
   if (text === null) return fallback;

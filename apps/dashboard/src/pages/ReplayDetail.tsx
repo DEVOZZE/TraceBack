@@ -16,7 +16,7 @@ import {
   StatusBadge,
 } from "../components/ui";
 import { ApiError, useApi } from "../lib/api";
-import { formatDelta, formatDuration, formatTimestamp } from "../lib/format";
+import { formatDelta, formatDuration, formatRatio, formatTimestamp } from "../lib/format";
 
 function Verdict({ replay }: { replay: Replay }) {
   const c = replay.comparison;
@@ -166,7 +166,7 @@ export function ReplayDetail() {
               >
                 {formatDelta(c?.timing.deltaMs)}
                 {c && c.timing.ratio !== null && (
-                  <span className="ml-1 text-zinc-500">({c.timing.ratio}×)</span>
+                  <span className="ml-1 text-zinc-500">({formatRatio(c.timing.ratio)})</span>
                 )}
               </span>
             </KeyValue>

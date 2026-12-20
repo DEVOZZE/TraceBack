@@ -83,6 +83,8 @@ describe("replayRecording", () => {
     expect(replay.comparison?.identical).toBe(true);
     expect(store.listRecordings().total).toBe(1); // the replay itself was not recorded
     expect(store.getRecording(id)!.replays).toHaveLength(1);
+    expect(store.getRecording(id)!.replayCount).toBe(1);
+    expect(store.listRecordings().items.find((r) => r.id === id)!.replayCount).toBe(1);
     expect(store.listReplays().items[0]).toMatchObject({
       id: replay.id,
       method: "GET",

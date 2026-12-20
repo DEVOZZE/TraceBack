@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  describeType,
   formatBytes,
   formatDelta,
   formatDuration,
   formatPath,
+  formatRatio,
   formatRelative,
+  isTypeChange,
   previewValue,
   statusTone,
 } from "./format.js";
@@ -39,5 +42,16 @@ describe("format helpers", () => {
     expect(statusTone(404)).toBe("warning");
     expect(statusTone(503)).toBe("danger");
     expect(statusTone(null)).toBe("muted");
+  });
+
+  it("describes type changes", () => {
+    expect(formatRatio(5.938)).toBe("5.94×");
+    expect(formatRatio(100.047)).toBe("100×");
+    expect(describeType([1, 2, 3])).toBe("array (3 items)");
+    expect(describeType({ a: 1 })).toBe("object (1 key)");
+    expect(describeType(null)).toBe("null");
+    expect(isTypeChange([], {})).toBe(true);
+    expect(isTypeChange(1, 2)).toBe(false);
+    expect(isTypeChange(null, 0)).toBe(true);
   });
 });

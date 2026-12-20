@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Equal, Minus, Plus, Replace } from "lucide-react";
+import { ArrowRightLeft, Equal, Minus, Plus } from "lucide-react";
 import type {
   BodyComparison,
   DiffKind,
@@ -7,7 +7,7 @@ import type {
   JsonChange,
   TextDiffLine,
 } from "@traceback/shared";
-import { formatPath, previewValue } from "../lib/format";
+import { describeType, formatPath, isTypeChange, previewValue } from "../lib/format";
 import { cx } from "./ui";
 
 const KIND_STYLE: Record<
@@ -16,7 +16,12 @@ const KIND_STYLE: Record<
 > = {
   added: { label: "Added", row: "bg-emerald-500/5", icon: Plus, text: "text-emerald-300" },
   removed: { label: "Removed", row: "bg-rose-500/5", icon: Minus, text: "text-rose-300" },
-  changed: { label: "Changed", row: "bg-amber-500/5", icon: Replace, text: "text-amber-300" },
+  changed: {
+    label: "Changed",
+    row: "bg-amber-500/5",
+    icon: ArrowRightLeft,
+    text: "text-amber-300",
+  },
 };
 
 function KindCell({ kind }: { kind: DiffKind }) {
@@ -62,7 +67,14 @@ function JsonChanges({
               <td className="px-4 py-1.5 font-sans whitespace-nowrap">
                 <KindCell kind={change.kind} />
               </td>
-              <td className="px-4 py-1.5 text-zinc-200">{formatPath(change.path)}</td>
+              <td className="px-4 py-1.5 whitespace-nowrap text-zinc-200">
+                {formatPath(change.path)}
+                {change.kind === "changed" && isTypeChange(change.before, change.after) && (
+                  <span className="mt-0.5 block font-sans text-xs text-amber-200/80">
+                    {describeType(change.before)} → {describeType(change.after)}
+                  </span>
+                )}
+              </td>
               <td className="px-4 py-1.5 break-all text-rose-200/90">
                 {change.kind === "added" ? (
                   <span className="text-zinc-600">—</span>

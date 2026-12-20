@@ -47,14 +47,15 @@ export function diffLines(
       i++;
       j++;
     } else if (
-      j < midB.length &&
-      (i >= midA.length || lcs[i * width + j + 1]! >= lcs[(i + 1) * width + j]!)
+      i < midA.length &&
+      (j >= midB.length || lcs[(i + 1) * width + j]! >= lcs[i * width + j + 1]!)
     ) {
-      lines.push({ kind: "added", text: midB[j]! });
-      j++;
-    } else {
+      // Removals come before additions, as in a unified diff.
       lines.push({ kind: "removed", text: midA[i]! });
       i++;
+    } else {
+      lines.push({ kind: "added", text: midB[j]! });
+      j++;
     }
   }
   for (const text of a.slice(endA)) lines.push({ kind: "same", text });

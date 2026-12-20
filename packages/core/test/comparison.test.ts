@@ -68,8 +68,8 @@ describe("diffLines", () => {
     expect(lines).toEqual([
       { kind: "skip", count: 5 },
       { kind: "same", text: "f" },
-      { kind: "added", text: "X" },
       { kind: "removed", text: "g" },
+      { kind: "added", text: "X" },
       { kind: "same", text: "h" },
       { kind: "skip", count: 2 },
     ]);

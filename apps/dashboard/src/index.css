@@ -26,6 +26,13 @@ body {
   @apply bg-zinc-950 font-sans text-zinc-200 antialiased;
 }
 
+/* Ligatures would merge "==", "->" and "===" in bodies and diffs. */
+.font-mono,
+code,
+pre {
+  font-variant-ligatures: none;
+}
+
 ::selection {
   @apply bg-emerald-500/30 text-white;
 }

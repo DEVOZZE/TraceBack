@@ -65,3 +65,24 @@ export function statusTone(status: number | null): Tone {
   if (status >= 300) return "info";
   return "success";
 }
+
+export function formatRatio(ratio: number): string {
+  return `${ratio >= 10 ? Math.round(ratio) : Number(ratio.toFixed(2))}×`;
+}
+
+/** "array (3 items)", "object (2 keys)", "string"… for explaining type changes. */
+export function describeType(value: unknown): string {
+  if (value === null) return "null";
+  if (Array.isArray(value)) return `array (${value.length} item${value.length === 1 ? "" : "s"})`;
+  if (typeof value === "object") {
+    const keys = Object.keys(value).length;
+    return `object (${keys} key${keys === 1 ? "" : "s"})`;
+  }
+  return typeof value;
+}
+
+/** True when a change replaced a value with one of a different JSON type. */
+export function isTypeChange(before: unknown, after: unknown): boolean {
+  const kind = (v: unknown) => (v === null ? "null" : Array.isArray(v) ? "array" : typeof v);
+  return kind(before) !== kind(after);
+}

@@ -1,0 +1,41 @@
+# TraceBack and the demo API, sharing one SQLite database on a volume.
+#
+#   TRACEBACK_TOKEN=$(openssl rand -hex 24) docker compose up --build
+#
+# Then open http://localhost:4319/#token=<your token>.
+# Ports are published on 127.0.0.1 only.
+services:
+  traceback:
+    build: .
+    image: traceback:local
+    environment:
+      TRACEBACK_TOKEN: ${TRACEBACK_TOKEN:?Set TRACEBACK_TOKEN (at least 16 characters)}
+      # Requests recorded from the host carry localhost origins; inside this
+      # network the demo is reachable as demo-api.
+      TRACEBACK_REPLAY_TARGET: http://demo-api:3000
+      TRACEBACK_REPLAY_ALLOWED_HOSTS: demo-api
+    ports:
+      - "127.0.0.1:4319:4319"
+    volumes:
+      - traceback-data:/data
+    depends_on:
+      - demo-api
+    restart: unless-stopped
+
+  demo-api:
+    image: traceback:local
+    build: .
+    command: ["node", "examples/demo-api/dist/index.js"]
+    environment:
+      DEMO_HOST: 0.0.0.0
+      PORT: "3000"
+      TRACEBACK_ENABLED: "true"
+      TRACEBACK_DB: /data/traceback.db
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - traceback-data:/data
+    restart: unless-stopped
+
+volumes:
+  traceback-data:
