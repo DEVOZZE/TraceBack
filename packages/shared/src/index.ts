@@ -100,6 +100,8 @@ export interface ReplayDetail extends Omit<ReplaySummary, "comparison"> {
   requestHeaders: HeaderMap;
   response: { headers: HeaderMap; body: CapturedBody } | null;
   comparison: Comparison | null;
+  /** Notes about this replay, only returned by the replay call itself. */
+  warnings?: string[];
 }
 
 export type DiffKind = "added" | "removed" | "changed";
@@ -133,7 +135,9 @@ export interface BodyComparison {
   kind: BodyComparisonKind;
   /** Why the bodies could not be compared (truncated, binary...). */
   reason: string | null;
+  /** Individual changes (capped; the counts below are always complete). */
   changes: JsonChange[];
+  changesTruncated: boolean;
   textDiff: TextDiffLine[] | null;
   added: number;
   removed: number;
