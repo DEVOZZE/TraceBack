@@ -88,6 +88,12 @@ export interface ReplaySummary {
   comparison: ComparisonSummary | null;
 }
 
+/** A replay plus the request it replayed, for cross-recording lists. */
+export interface ReplayListItem extends ReplaySummary {
+  method: string;
+  url: string;
+}
+
 export interface ReplayDetail extends Omit<ReplaySummary, "comparison"> {
   recording: RecordingSummary;
   /** Headers that were actually sent (sensitive values redacted). */
@@ -229,4 +235,10 @@ export interface ApiErrorBody {
 }
 
 export type RecordingSort = "timestamp" | "duration";
+
+/**
+ * Status filter for the request history: a status class ("2xx"...), an exact
+ * code ("404"), "failed" (status >= 400 or no response) or "incomplete".
+ */
+export const STATUS_FILTER_PATTERN = /^([1-5]xx|[1-5]\d\d|failed|incomplete)$/;
 export type SortOrder = "asc" | "desc";

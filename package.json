@@ -25,7 +25,7 @@
     "start:demo": "node examples/demo-api/dist/index.js",
     "seed": "tsx examples/demo-api/src/seed.ts",
     "db:generate": "drizzle-kit generate --config packages/core/drizzle.config.ts",
-    "typecheck": "tsc -b packages/shared packages/core apps/server examples/demo-api && npm run typecheck -w @traceback/dashboard",
+    "typecheck": "tsc -b packages/shared packages/core apps/server examples/demo-api && tsc -p tsconfig.test.json && npm run typecheck -w @traceback/dashboard",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
