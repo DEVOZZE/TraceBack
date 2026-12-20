@@ -1,0 +1,54 @@
+{
+  "name": "traceback-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TraceBack: local HTTP recording and replay debugging tool for Express apps",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/core",
+    "apps/server",
+    "apps/dashboard",
+    "examples/demo-api"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build:libs": "tsc -b packages/shared packages/core",
+    "build": "npm run build:libs && tsc -b apps/server examples/demo-api && npm run build -w @traceback/dashboard",
+    "dev": "npm run build:libs && concurrently -n libs,server,demo,ui -c gray,cyan,green,magenta \"tsc -b -w --preserveWatchOutput packages/shared packages/core\" \"npm:dev:server\" \"npm:dev:demo\" \"npm:dev:dashboard\"",
+    "dev:server": "tsx watch apps/server/src/cli.ts serve",
+    "dev:demo": "tsx watch examples/demo-api/src/index.ts",
+    "dev:dashboard": "npm run dev -w @traceback/dashboard",
+    "start": "node apps/server/dist/cli.js serve",
+    "start:demo": "node examples/demo-api/dist/index.js",
+    "seed": "tsx examples/demo-api/src/seed.ts",
+    "db:generate": "drizzle-kit generate --config packages/core/drizzle.config.ts",
+    "typecheck": "tsc -b packages/shared packages/core apps/server examples/demo-api && npm run typecheck -w @traceback/dashboard",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/supertest": "^7.2.1",
+    "concurrently": "^10.1.0",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

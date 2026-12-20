@@ -1,0 +1,21 @@
+{
+  "name": "@traceback/server",
+  "version": "0.1.0",
+  "description": "TraceBack API server and CLI: browse recordings, replay requests, compare responses",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "traceback": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@traceback/core": "0.1.0",
+    "@traceback/shared": "0.1.0",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  }
+}
