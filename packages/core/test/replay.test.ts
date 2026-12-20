@@ -51,8 +51,8 @@ async function record(
   send?: object,
 ): Promise<string> {
   const before = store.listRecordings().total;
-  const req = request(origin)
-    [method](path)
+  const agent = request(origin);
+  const req = (method === "post" ? agent.post(path) : agent.get(path))
     .set("authorization", "Bearer secret")
     .set("x-client", "tests");
   await (send ? req.send(send) : req);
