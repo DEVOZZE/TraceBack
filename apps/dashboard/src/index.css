@@ -10,7 +10,7 @@
 
 :root {
   color-scheme: dark;
-  /* Chart roles, validated for the zinc-900 surface (see docs/dashboard.md). */
+  /* Chart colours, checked for contrast and colour-vision separation on the zinc-900 surface. */
   --chart-surface: #18181b;
   --series-ok: #338ced;
   --series-failed: #dc3c3d;
